@@ -1,0 +1,35 @@
+[build-system]
+requires = ["maturin>=1.9.4,<2.0"]
+build-backend = "build_backend"
+backend-path = ["scripts"]
+
+[project]
+name = "odl-taffy"
+version = "0.0.0.dev0"
+description = "Native Taffy binding for OpenDisplay layout"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.txt"]
+
+[project.optional-dependencies]
+test = ["pytest>=9.0.2", "pytest-cov>=7.0.0"]
+dev = ["ruff>=0.14.10"]
+
+[project.urls]
+Repository = "https://github.com/OpenDisplay/odl-taffy"
+
+[tool.maturin]
+module-name = "odl_taffy._native"
+python-source = "python"
+locked = true
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.uv]
+cache-keys = [{file="pyproject.toml"}, {file="Cargo.*"}, {file="rust/**/*.rs"}, {file="rust-toolchain.toml"}, {file="THIRD_PARTY_NOTICES.txt"}]
