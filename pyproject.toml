@@ -5,7 +5,7 @@ backend-path = ["scripts"]
 
 [project]
 name = "odl-taffy"
-version = "0.0.0.dev0"
+version = "0.1.0"
 description = "Native Taffy binding for OpenDisplay layout"
 readme = "README.md"
 requires-python = ">=3.11"
